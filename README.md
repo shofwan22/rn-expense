@@ -1,50 +1,98 @@
-# Welcome to your Expo app 👋
+# React Native – Finance App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native personal finance tracker built with Expo + React Native. Offline-first with persisted state, quick entry UX, and a clean dashboard.
 
-## Get started
+## Quick Start
 
-1. Install dependencies
+- Install dependencies:
 
-   ```bash
-   npm install
-   ```
+  ```bash
+  npm install
+  ```
 
-2. Start the app
+- Start the app:
 
-   ```bash
-   npx expo start
-   ```
+  ```bash
+  npm run start
+  ```
 
-In the output, you'll find options to open the app in a
+- Open on device:
+  - iOS simulator: press `i`
+  - Android emulator: press `a`
+  - Web: press `w`
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Features
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Authentication (mock) with redirect to login until signed in
+- Offline-first state with `AsyncStorage` persisted via Zustand
+- Transactions: add income/expense with amount, category, note, timestamp
+- Categories: manage categories, per-category colors
+- Dashboard: donut chart summary with Expenses/Income toggle, legend, currency formatting
+- Settings: theme preference (`system | light | dark`), sign out
+- Forms: validation with Zod + React Hook Form
+- Micro-interactions: haptics on key actions
 
-## Get a fresh project
+## App Structure
 
-When you're ready, run:
+- Login: `app/(auth)/login.tsx`
+- Tabs layout and routes: `app/(tabs)/_layout.tsx`
+- Dashboard: `app/(tabs)/dashboard.tsx`
+- Transactions: `app/(tabs)/transactions.tsx`
+- Categories: `app/(tabs)/categories.tsx`
+- Settings: `app/(tabs)/settings.tsx`
+- State and helpers: `store/finance.ts`
+  - Monthly summary: `store/finance.ts:103`
+- Theming hooks: `hooks/use-color-scheme.ts`, `hooks/use-color-scheme.web.ts`
+- Themed components: `components/themed-view.tsx`, `components/themed-text.tsx`
 
-```bash
-npm run reset-project
-```
+## Usage Notes
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- Login
+  - Enter any valid email + 4+ char password, tap `Continue`
+  - Or tap `Continue as demo` to login instantly
+- Transactions
+  - Toggle Income/Expense and select a category (active chip shows filled color)
+  - Use quick amount chips (50/100/200/500) for rapid entry
+  - Enter a note, tap `Add`
+- Dashboard
+  - Toggle `Expenses` / `Income` to view category distribution for the current month
+  - Center label shows total; legend lists categories and amounts
 
-## Learn more
+## Design & UX
 
-To learn more about developing your project with Expo, look at the following resources:
+- Active chips and toggles with theme tint and haptics
+- Currency formatting via `Intl.NumberFormat`
+- Panel-style form with subtle shadow and rounded corners
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Tech Stack
 
-## Join the community
+- Expo 54, React 19, React Native 0.81
+- Expo Router 6
+- Zustand 5 + `@react-native-async-storage/async-storage`
+- React Hook Form 7 + Zod 4
+- Charts: `react-native-svg` + `d3-shape`
+- Haptics: `expo-haptics`
 
-Join our community of developers creating universal apps.
+## Scripts
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Start dev server: `npm run start`
+- Lint: `npx eslint .`
+- Typecheck: `npx tsc --noEmit`
+
+## Troubleshooting
+
+- Dev Menu overlay blocks touches (dimmed screen)
+  - Open Dev Menu (iOS: `Cmd + D`, Android: `Cmd/Ctrl + M`), disable Inspector/Performance Monitor, then Reload
+- iOS simulator keyboard issues
+  - I/O → Keyboard → Toggle Software Keyboard; try disabling “Connect Hardware Keyboard”
+- Expo Go compatibility
+  - Charts use `react-native-svg` + `d3-shape` (no Skia required) and work in Expo Go
+
+## Notes
+
+- Theme preference override uses `hooks/use-color-scheme.ts` to respect `system | light | dark` from the store
+- Auth is mocked; swap with real provider (e.g., Firebase Auth) by replacing `login/logout` in `store/finance.ts`
+
+## License
+
+MIT
